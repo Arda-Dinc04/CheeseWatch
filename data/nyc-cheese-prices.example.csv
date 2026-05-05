@@ -1,0 +1,2 @@
+license_number,store_name,zip,cheese_slug,price_usd_lb,observed_at,source_name,source_url,confidence,notes
+123456,Example Market,10002,cheddar-block,8.99,2026-05-04,receipt audit,,verified,Normalize package price to dollars per pound before import.

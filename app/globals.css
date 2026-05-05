@@ -1,0 +1,40 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html, body {
+    @apply bg-cream text-ink;
+  }
+  body {
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(245,200,75,0.18) 0, transparent 40%),
+      radial-gradient(circle at 88% 92%, rgba(232,132,62,0.16) 0, transparent 45%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, .display {
+    font-family: "Fraunces", ui-serif, Georgia, serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  .ring-cheese {
+    @apply ring-1 ring-ink/10 hover:ring-ink/20 transition;
+  }
+  .card {
+    @apply rounded-2xl bg-whey shadow-tile ring-cheese p-5;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium;
+  }
+}
+
+/* MapLibre overrides — slightly warmer feel */
+.maplibregl-ctrl-attrib-inner { font-size: 10px; }

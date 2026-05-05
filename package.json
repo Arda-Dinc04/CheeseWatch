@@ -1,0 +1,46 @@
+{
+  "name": "cheesewatch",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "ingest:cme": "tsx --env-file=.env.local scripts/ingest-cme.ts",
+    "ingest:usda": "tsx --env-file=.env.local scripts/ingest-usda.ts",
+    "ingest:osm": "tsx --env-file=.env.local scripts/ingest-osm.ts",
+    "ingest:nyc": "tsx --env-file=.env.local scripts/ingest-nyc.ts",
+    "ingest:nyc:zips": "tsx --env-file=.env.local scripts/ingest-nyc-zips.ts",
+    "ingest:nyc:stores": "tsx --env-file=.env.local scripts/ingest-nyc-stores.ts",
+    "backfill:store-curation": "tsx --env-file=.env.local scripts/backfill-store-curation.ts",
+    "import:store-prices": "tsx --env-file=.env.local scripts/import-store-prices.ts",
+    "import:chain-prices": "tsx --env-file=.env.local scripts/import-chain-prices.ts",
+    "export:price-template": "tsx --env-file=.env.local scripts/export-nyc-price-template.ts"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.5.2",
+    "@supabase/supabase-js": "^2.45.4",
+    "clsx": "^2.1.1",
+    "framer-motion": "^11.11.0",
+    "maplibre-gl": "^4.7.1",
+    "next": "15.0.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-map-gl": "^7.1.7",
+    "recharts": "^2.13.0",
+    "tailwind-merge": "^2.5.4",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.13",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3"
+  }
+}

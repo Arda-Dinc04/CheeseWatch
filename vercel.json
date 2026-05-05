@@ -1,0 +1,7 @@
+{
+  "crons": [
+    { "path": "/api/cron/cme-spot", "schedule": "0 6 * * *" },
+    { "path": "/api/cron/usda-retail", "schedule": "0 12 * * 1" },
+    { "path": "/api/cron/osm-stores", "schedule": "0 4 * * 0" }
+  ]
+}

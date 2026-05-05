@@ -1,0 +1,2 @@
+chain_key,cheese_slug,price_usd_lb,observed_at,source_name,source_url,confidence,notes
+whole_foods,cheddar-block,8.99,2026-05-05,manual chain audit,,estimated,Applies to Whole Foods locations as a visible estimate until store-level prices exist.
