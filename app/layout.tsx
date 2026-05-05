@@ -34,6 +34,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </div>
             <div className="flex items-center gap-1 text-sm">
               <NavLink href="/submit">Submit price</NavLink>
+              <NavLink href="/goal">Goal</NavLink>
+              <NavLink href="/agent">Agent</NavLink>
               <NavLink href="/about">About</NavLink>
             </div>
           </nav>
@@ -45,7 +47,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <span>
                 Cheese price index for consumers. Benchmarks, verified shelf prices, estimates, and unknowns stay labeled.
               </span>
-              <span>v0.1 · 🧀</span>
+              <span>v0.1</span>
             </div>
             <p className="text-ink/50 leading-relaxed max-w-prose">{backendLabel}</p>
           </div>

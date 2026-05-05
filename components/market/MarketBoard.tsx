@@ -11,14 +11,14 @@ import type { Cheese, CheeseSlug } from "@/lib/types";
 
 export type CheeseSeries = {
   slug: CheeseSlug;
-  /** descending day order is fine; we expect ascending (oldest first) */
+  /** Multi-resolution series, ascending by date. Recent windows retain daily points. */
   wholesale: { recorded_at: string; price_usd_lb: number }[];
   retail: { recorded_at: string; price_usd_lb: number }[];
 };
 
 type Props = {
   cheeses: Cheese[];
-  /** Full-history (longest range) series per cheese, ascending by date. */
+  /** Longest-range multi-resolution series per cheese, ascending by date. */
   series: Record<string, CheeseSeries>;
 };
 
@@ -66,14 +66,25 @@ export function MarketBoard({ cheeses, series }: Props) {
   const chartData = useMemo(() => {
     const s = series[selectedCheese.slug];
     if (!s) return [];
-    const w = s.wholesale.slice(-days);
-    const r = s.retail.slice(-days);
-    // Down-sample if range is huge so we don't render 1825 SVG points
+
+    const latestDate = s.wholesale.at(-1)?.recorded_at ?? s.retail.at(-1)?.recorded_at;
+    if (!latestDate) return [];
+
+    const cutoff = new Date(`${latestDate.slice(0, 10)}T00:00:00.000Z`);
+    cutoff.setUTCDate(cutoff.getUTCDate() - days + 1);
+    const cutoffIso = cutoff.toISOString().slice(0, 10);
+    const w = s.wholesale.filter((point) => point.recorded_at >= cutoffIso);
+    const r = s.retail.filter((point) => point.recorded_at >= cutoffIso);
     const stride = Math.max(1, Math.floor(w.length / 240));
     const out: { date: string; wholesale: number; retail: number | null }[] = [];
+    let retailIndex = 0;
+
     for (let i = 0; i < w.length; i += stride) {
       const point = w[i];
-      const retailPoint = r[i];
+      while (retailIndex + 1 < r.length && r[retailIndex + 1].recorded_at <= point.recorded_at) {
+        retailIndex += 1;
+      }
+      const retailPoint = r[retailIndex]?.recorded_at <= point.recorded_at ? r[retailIndex] : null;
       const date = days >= 365 ? point.recorded_at.slice(0, 7) : point.recorded_at.slice(5);
       out.push({
         date,
@@ -113,7 +124,7 @@ export function MarketBoard({ cheeses, series }: Props) {
               }
               aria-pressed={selected === c.slug}
             >
-            <span className="text-lg leading-none" aria-hidden>
+              <span className="text-lg leading-none" aria-hidden>
                 {c.emoji}
               </span>
               <span className="truncate max-w-[10rem] sm:max-w-none">{c.display_name}</span>

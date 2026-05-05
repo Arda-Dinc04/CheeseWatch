@@ -129,7 +129,8 @@ create or replace function stores_nearby (
 $$;
 
 -- ============ helper: latest submission per (store, cheese) ============
-create or replace view latest_submissions as
+create or replace view latest_submissions
+with (security_invoker = true) as
 select distinct on (store_id, cheese_id)
   store_id, cheese_id, price_usd_lb, photo_url, created_at
 from submissions

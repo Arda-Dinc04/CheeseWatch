@@ -1,15 +1,14 @@
 import { NextResponse } from "next/server";
 import { ingestCmeSpot } from "@/lib/ingest/cme";
-
-function authorized(req: Request) {
-  const expected = process.env.CRON_SECRET;
-  if (!expected) return false;
-  const auth = req.headers.get("authorization");
-  return auth === `Bearer ${expected}`;
-}
+import { authorizeCronRequest } from "@/lib/security/cron";
 
 export async function GET(req: Request) {
-  if (!authorized(req)) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  const auth = authorizeCronRequest(req);
+  if (!auth.ok) {
+    console.warn(auth.logMessage);
+    return NextResponse.json({ error: auth.responseError }, { status: auth.status });
+  }
+
   try {
     const result = await ingestCmeSpot();
     return NextResponse.json({ ok: true, ...result });

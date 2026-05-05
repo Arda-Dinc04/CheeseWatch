@@ -1,13 +1,16 @@
 import { NextResponse } from "next/server";
 import { ingestOsmStores } from "@/lib/ingest/osm";
+import { authorizeCronRequest } from "@/lib/security/cron";
 
 export const maxDuration = 60;
 
 export async function GET(req: Request) {
-  const expected = process.env.CRON_SECRET;
-  if (!expected || req.headers.get("authorization") !== `Bearer ${expected}`) {
-    return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  const auth = authorizeCronRequest(req);
+  if (!auth.ok) {
+    console.warn(auth.logMessage);
+    return NextResponse.json({ error: auth.responseError }, { status: auth.status });
   }
+
   try {
     const result = await ingestOsmStores();
     return NextResponse.json({ ok: true, ...result });

@@ -37,7 +37,7 @@ The app **runs without Supabase configured** — it falls back to deterministic 
    NEXT_PUBLIC_SUPABASE_URL=...
    NEXT_PUBLIC_SUPABASE_ANON_KEY=...
    SUPABASE_SERVICE_ROLE_KEY=...
-   CRON_SECRET=...
+   CRON_SECRET=... # at least 16 random characters; never use change-me
    ```
 5. (Optional) Run the ingest scripts once to fill reference tables:
    ```bash
@@ -68,7 +68,9 @@ vercel env add CRON_SECRET
 vercel deploy
 ```
 
-`vercel.json` already declares the three cron jobs; Vercel will invoke them with the `CRON_SECRET` you set.
+`vercel.json` already declares the three cron jobs. Vercel automatically sends `CRON_SECRET` as
+`Authorization: Bearer <value>` for cron invocations, and the route handlers reject missing or weak
+cron secrets.
 
 ## Layout
 
@@ -80,6 +82,8 @@ app/                  Next.js routes
   submit/               Price submission form
   cheese/[slug]/        Per-cheese detail
   about/                What this thing is
+  goal/                 Product goal and definition of complete
+  agent/                Operator runbook for ingest, schema, and release checks
   api/cron/             Three protected ingest endpoints
   api/submissions/      POST a price
   api/stores/nearby/    GET nearby stores (edge runtime)
